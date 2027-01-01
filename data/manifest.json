@@ -1,0 +1,71 @@
+{
+ "base": "labour_agriculture_db",
+ "version": "1.4.0",
+ "anos": [
+  1962,
+  2021
+ ],
+ "entradas": {
+  "labor_footprint/scidata/labour_footprint_country_year.csv": "54b22e1d359b6530daa1aef1f487d230e65d580edaa02ce772c0bcb7cc67f607",
+  "auxiliary/provenance/m1_national_long.csv": "d12c3e41f97adfddf941e4c43263db49db813bc68bd694a7f755c87edfb07346",
+  "labour_conditions/social_impact_full.csv": "c385d59ae29b7599a87d7d8c19c17058f12c5fe21d75457bacc8f3347c87d4b2",
+  "auxiliary/provenance/m2_conditions_long.csv": "ca0b93516650c2b43690bcabb1d0be096cedf4ccf05cb7595a3bf687ad8c6fc8",
+  "trade_footprint/FP_country_FULL.csv": "ec1b6c54eadac6180333c592099f69c93c44a07ae1347cceb67640445f223784",
+  "labour_synthesis/labour_synthesis_categories.csv": "796fa0bc858a472a1f57c63d3cc3f8d56bd6ac3cdc7fd95504c7c99f128cea84",
+  "auxiliary/trade_inflated_small_sales.csv": "1c0c1b2e5a1ca12c33ea8da599bfbac25af1e6d51d5449b5abd726b29fa68825",
+  "labour_synthesis/labour_synthesis_regions.csv": "9d3d0c50380b5e11f7ce800ed57d8a03c7cfd34cdcc0067ce1c45104cc1f2ad4",
+  "trade_footprint/satellites/FP_labour_bilateral_series.csv": "e5a5f13138244e2a11df66453a6427ad7f85bc80d5e7943835c3c7e426b18daa",
+  "auxiliary/child_labor_warnings.csv": "a3ff5c39ce707416be654efca0730473400247e5dfcae65f3c1eb218824fa289"
+ },
+ "entradas_iguales_al_sello": true,
+ "indicadores": {
+  "trabajadores": {
+   "paises": 180,
+   "clases": "DEM"
+  },
+  "horas": {
+   "paises": 180,
+   "clases": "DE"
+  },
+  "jornada": {
+   "paises": 153,
+   "clases": "DE"
+  },
+  "valor": {
+   "paises": 176,
+   "clases": "DEM"
+  },
+  "salario": {
+   "paises": 150,
+   "clases": "DEM"
+  },
+  "pobreza": {
+   "paises": 117,
+   "clases": "M"
+  },
+  "sinproteccion": {
+   "paises": 192,
+   "clases": "DEM"
+  },
+  "infantil": {
+   "paises": 71,
+   "clases": "DE"
+  },
+  "fuera": {
+   "paises": 188,
+   "clases": "E"
+  },
+  "compra": {
+   "paises": 188,
+   "clases": "E"
+  },
+  "vende": {
+   "paises": 188,
+   "clases": "E"
+  }
+ },
+ "avisos": 144,
+ "fichas_de_pais": 190,
+ "salidas_sha256": "7742279c07b188f3a1fc8f0fbc130a4b149ac9a51741ea333540103d2b53a3fb",
+ "n_salidas": 387
+}

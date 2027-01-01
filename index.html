@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Agricultores del Mundo</title>
+<meta name="description" content="Cuánta gente trabaja el campo en el mundo, cuántas horas y en qué condiciones, país a país, desde 1962.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23173a63'/%3E%3Cpath d='M12 4v15M7.2 9.2 12 6.8l4.8 2.4M8 13.1l4-2 4 2M8.8 17l3.2-1.6 3.2 1.6' stroke='%23e0a040' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/letra/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/web.css">
+<script>
+  // el tema se pone antes de pintar, para que no parpadee
+  try { const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
+<script defer src="vendor/d3.v7.min.js"></script>
+<script defer src="vendor/topojson-client.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido" data-t="saltar">Ir al contenido</a>
+<header class="cab">
+  <a class="marca" href="#mapa" data-t="marca">Agricultores del Mundo</a>
+  <nav class="secciones" aria-label="Secciones">
+    <a href="#mapa" data-vista="mapa" data-t="nav_mapa">Mapa</a>
+    <a href="#pais" data-vista="pais" data-t="nav_pais">Países</a>
+    <a href="#datos" data-vista="datos" data-t="nav_datos">Datos y avisos</a>
+  </nav>
+  <div class="ajustes">
+    <button type="button" id="idioma" aria-label="English">EN</button>
+    <button type="button" id="tema" aria-label="Modo oscuro"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15Z" fill="currentColor"/><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <p class="espera" id="espera">Cargando…</p>
+
+  <section id="v-mapa" class="vista" hidden>
+    <div class="elige" id="elige"></div>
+    <div class="elige-movil"><label for="elige-sel" data-t="indicador">Indicador</label><select id="elige-sel"></select></div>
+    <div class="titular">
+      <div><h1 id="titulo"></h1><p id="descripcion"></p></div>
+      <p class="cifra" id="cifra"></p>
+    </div>
+    <div class="paso" id="paso" hidden></div>
+    <div class="cuerpo" id="cuerpo">
+      <div class="lienzo">
+        <div class="mapa" id="mapa"></div>
+        <div class="bajo-mapa">
+          <div class="leyenda" id="leyenda"></div>
+          <p class="cuenta" id="cuenta"></p>
+        </div>
+        <div class="tiempo">
+          <button type="button" id="play" aria-label="Reproducir"></button>
+          <output id="ano" for="anos"></output>
+          <input type="range" id="anos" step="1">
+        </div>
+        <div class="franja" id="franja" hidden></div>
+      </div>
+      <aside class="lado">
+        <div class="busca" id="busca-mapa"></div>
+        <div class="elegidos" id="elegidos"></div>
+        <div id="serie"></div>
+        <div id="avisos-mapa"></div>
+      </aside>
+      <div class="lista" id="lista"></div>
+    </div>
+    <div class="grande" id="grande" hidden></div>
+    <p class="fuente" id="fuente"></p>
+    <div class="acciones">
+      <button type="button" id="copiar" data-t="copiar">Copiar enlace</button>
+      <button type="button" id="csv" data-t="csv">Descargar tabla</button>
+      <button type="button" id="png" data-t="png">Descargar imagen</button>
+    </div>
+  </section>
+
+  <section id="v-pais" class="vista" hidden></section>
+  <section id="v-datos" class="vista" hidden></section>
+</main>
+
+<footer class="pie">
+  <p id="pie-version"></p>
+  <p><span data-t="pie_fuentes">Fuentes: OIT, FAO, Banco Mundial y otras.</span> <a href="#datos" data-t="pie_ver">Ver datos y avisos</a></p>
+  <p><span data-t="legal_pie">Los datos de otros siguen siendo de quien los publicó.</span> <a href="#datos" id="ir-legal" data-t="legal_titulo">Aviso legal</a></p>
+</footer>
+<div class="globo" id="globo" role="status" hidden></div>
+<div class="nota-breve" id="nota-breve" role="status" aria-live="polite"></div>
+</body>
+</html>
